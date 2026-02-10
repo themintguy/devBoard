@@ -4,6 +4,10 @@ import { schema } from "./schema/schemaLoader";
 import { users } from "./db/users";
 import { projects } from "./db/projects";
 import { createProjectArgs } from "./types/projectArgs.types";
+import cors from "cors";
+
+
+
 
 const root = {
   hello: () => "hello from k31",
@@ -44,6 +48,8 @@ users: () => {
 };
 
 const app: Application = express();
+
+app.use(cors());
 
 app.use("/graphql",graphqlHTTP({
     schema,
