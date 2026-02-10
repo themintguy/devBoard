@@ -3,6 +3,7 @@ import { graphqlHTTP } from "express-graphql";
 import { schema } from "./schema/schemaLoader";
 import { users } from "./db/users";
 import { projects } from "./db/projects";
+import { createProjectArgs } from "./types/projectArgs.types";
 
 const root = {
   hello: () => "hello from k31",
@@ -29,6 +30,17 @@ users: () => {
 },
 
   projects: () => projects,
+
+  createProject: ({title,userId}: createProjectArgs)  => {
+    const newProject = {
+        id:String(projects.length+101),
+        title,
+        userId
+    };
+
+    projects.push(newProject);
+    return newProject;
+  }
 };
 
 const app: Application = express();
