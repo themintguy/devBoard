@@ -1,0 +1,68 @@
+Client (React / GraphiQL)
+   |
+   v
+GraphQL Query: { users { id name email } }
+   |
+   v
+GraphQL Server (Express)
+   |
+   |- Schema checks: "Do I have a Query field called 'users'? Yes"
+   |
+   |- Type-check: "Does it return a list of User? Yes"
+   |
+   |- Resolver runs: users: () => users
+          |
+          v
+      Fetches from in-memory array `users`
+          |
+          v
+GraphQL server validates response matches schema
+   |
+   v
+Sends JSON back to client
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+-
+
+
+Client (GraphiQL / React)
+        |
+        | GraphQL Query
+        v
+   ┌─────────────┐
+   │   Schema    │  <-- defines what is allowed
+   └─────────────┘
+        |
+        | calls
+        v
+   ┌─────────────┐
+   │  Resolver   │  <-- function fetching actual data
+   └─────────────┘
+        |
+        | returns
+        v
+   ┌─────────────┐
+   │    Data     │  <-- in-memory / DB / API
+   └─────────────┘
+        |
+        | response
+        v
+Client receives exactly what it asked for
+

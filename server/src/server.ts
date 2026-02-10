@@ -1,0 +1,43 @@
+import express, { type Application } from "express";
+import { graphqlHTTP } from "express-graphql";
+import { schema } from "./schema/schemaLoader";
+import { users } from "./db/users";
+import { projects } from "./db/projects";
+
+const root = {
+  hello: () => "hello from k31",
+  hi: () => {
+    return "hi from k31";
+  },
+  //   users: () =>
+  //     users.map(user =>({
+  //         ...users,
+  //         projects: projects.filter(project => project.userId === user.id)
+  //     ))
+
+//   users: () =>
+//     users.map((user) => ({
+//       ...user, // spread the individual user, not the array
+//       projects: projects.filter((project) => project.userId === user.id),
+//     })),
+
+users: () => {
+    return users.map(user => ({
+      ...user,
+      projects: projects.filter(project => project.userId === user.id)
+    }));
+},
+
+  projects: () => projects,
+};
+
+const app: Application = express();
+
+app.use("/graphql",graphqlHTTP({
+    schema,
+    rootValue: root,
+    graphiql: true,
+  }),
+);
+
+export default app;
